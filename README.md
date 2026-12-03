@@ -49,6 +49,7 @@ Every implementation should include a pinned environment, one reproducible comma
 - [Vanilla Policy Gradient tutorial](Tutorials/VPG_tutorial.md)
 - [Earlier reinforcement-learning notes](week1/week1.md)
 - [Official ETH course repository](https://github.com/mees-robot-learning-course/ethz-course-2026) for publicly released exercises
+- [BotsTest manipulation experiment roadmap](https://botstest.com/roadmaps/research/reproducible-manipulation/) for designing a controlled comparison and reporting failures.
 
 ## Contributing
 
