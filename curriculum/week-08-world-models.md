@@ -421,6 +421,3 @@ Nothing is trained per task: both models learn only to predict the next embeddin
 
 
 > **Takeaway.** HWM is the clearest evidence so far that the main obstacle for JEPA world models on robots was the planner, not the representation: the same V-JEPA 2-AC model that scored 0% on pick-and-place from a single goal image reaches 70% once it plans in two levels, and planning gets faster. Every method still gets worse as tasks get longer, the high-level subgoals lose fine detail (most failures are near-misses and depth errors), and the evaluation is small (50 real trials per task). But it moves latent planning past the point where a human had to hand it the sub-goals.
-
-
-[← Sequence Modeling](week-07-sequence-modeling.md) · [Next: Generalist Policies →](week-09-generalist-policies.md)
