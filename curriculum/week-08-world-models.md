@@ -1,6 +1,6 @@
 # World Models
 
-[← All topics](../README.md)
+[← All topics](README.md)
 
 A batsman facing a 160 km/h ball starts the swing before they can see where the ball will end up: they act on a prediction.
 
