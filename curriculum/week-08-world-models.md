@@ -5,6 +5,7 @@
 A batsman facing a 160 km/h ball starts the swing before they can see where the ball will end up: they act on a prediction.
 
 ## Definition
+
 Given the current state $s_t$ and an action $a_t$ taken at time $t$, *what happens next?*
 
 $$
@@ -13,7 +14,7 @@ $$
 
 In practice a single observation rarely tells you the full state (a camera image doesn't show velocities or occluded objects), so models also carry a memory of the past, $h_t$, and predict $p(s_{t+1} \mid s_t, a_t, h_t)$.
 
-### Let's look at standard Video Diffusion Models:
+### Let's look at standard Video Diffusion Models
 
 A text-conditioned video diffusion model is trained to denoise future frames given past frames and a prompt:
 
@@ -31,11 +32,11 @@ where $x_{\le t}$ is every frame so far, $x_{t+1:t+H}^{\tau}$ is the next $H$ fr
 
 A strict test would have three parts:
 
-- **It is action-conditioned.** _A text conditioned video diffusion model takes a prompt once but then gives you no control signal. **It is a video generator, not a world model.**_
+- **It is action-conditioned.** *A text conditioned video diffusion model takes a prompt once but then gives you no control signal.* ***It is a video generator, not a world model.***
 
-- **It gets interventions right, not just correlations.** _Models can be perfect in distribution and improve with scale on new combinations of known attributes, but fail out of distribution. Accurate prediction on the training distribution is evidence of accurate prediction, not of a world model._
+- **It gets interventions right, not just correlations.** *Models can be perfect in distribution and improve with scale on new combinations of known attributes, but fail out of distribution. Accurate prediction on the training distribution is evidence of accurate prediction, not of a world model.*
 
-- **It stays coherent in closed loop.** _A world model's prediction at $t+1$ serves as its input at $t+2$, so errors are likely to compound. Most video models degrade within seconds._
+- **It stays coherent in closed loop.** *A world model's prediction at $t+1$ serves as its input at $t+2$, so errors are likely to compound. Most video models degrade within seconds.*
 
 ### Policy vs World Model
 
@@ -45,12 +46,11 @@ A VLM-based policy is trained on static images and text, so it is largely blind 
 
 A world model is trained precisely on *consequences*. Once you can predict the consequences of an action sequence, you can **try $N$ plans in imagination and execute only the best one** in the real world.
 
-
 ### Two ways to use a world model
 
 Whatever it predicts, a world model only helps if it changes decisions. There are two classic ways to use one.
 
-**1. Plan with it** 
+**1. Plan with it.**
 
 ![Planning with a world model: CEM-based MPC](../assets/diagrams/week-08-mpc-cem.svg)
 
@@ -87,15 +87,11 @@ $$
 
 ### Video Models -> WAMs
 
-A video generation model, trained on huge amounts of internet video with no action labels, has already learned how scenes evolve. When we add a small action head to it, and fine-tune on robot data, the video backbone keeps predicting future frames; the new head learns to read actions from the backbone's features. 
-
+A video generation model, trained on huge amounts of internet video with no action labels, has already learned how scenes evolve. When we add a small action head to it, and fine-tune on robot data, the video backbone keeps predicting future frames; the new head learns to read actions from the backbone's features.
 
 ![From a video model to a WAM: pretrain on video, then add a small action head](../assets/diagrams/week-08-video-to-wam.svg)
 
-
-
 Compare this with a VLA, which inherits *semantics* from image–text pretraining but has to learn **dynamics and control** from teleoperation data alone. The WAM bet is that most of the knowledge a robot needs is in passive video, and only a thin slice of action-labelled data is needed on top.
-
 
 ## Generative world models
 
@@ -140,8 +136,8 @@ $$
 \mathcal{L}_{\text{VAE}} = \underbrace{\mathbb{E}_{q_\phi(z \mid o)}\big[-\ln p_\theta(o \mid z)\big]}_{\text{reconstruction}} + \beta\, \underbrace{D_{\mathrm{KL}}\big(q_\phi(z \mid o)\ \Vert\ \mathcal{N}(0, I)\big)}_{\text{keep the latent space smooth}}
 $$
 
-
 ### DreamerV3: a compact latent, shaped by reconstruction
+
 [*Mastering Diverse Domains through World Models*](https://arxiv.org/abs/2301.04104) introduces a compact latent, shaped by reconstruction.
 
 ![DreamerV3: world model learning (left) and actor-critic learning in imagination (right)](../assets/diagrams/dreamerv3.png)
@@ -167,7 +163,6 @@ The world-model loss has the same shape as the VAE's, with the KL now taken agai
 $$
 \mathcal{L}_{\text{RSSM}} = \mathbb{E}\Big[\underbrace{-\ln p(o_t \mid h_t, z_t)}_{\text{reconstruction}} \underbrace{- \ln p(r_t \mid h_t, z_t)}_{\text{reward}} + \beta\, D_{\mathrm{KL}}\big(q(z_t \mid h_t, o_t)\ \Vert\ p(z_t \mid h_t)\big)\Big]
 $$
-
 
 **Results.**
 
@@ -207,7 +202,6 @@ In the order they are trained:
 
 ### do WAMs need to imagine at test time?
 
-
 ![Fast-WAM training and inference](../assets/diagrams/week-08-fast-wam.svg)
 
 **Architecture.** A Mixture-of-Transformers with two branches that share attention:
@@ -234,7 +228,6 @@ Ablations:
 | Fast-WAM-Joint (denoise both together) | Yes | Generated jointly | 98.5% | 90.6% | — |
 | **Fast-WAM** | Yes | **None** | 97.6% | **91.8%** | **190 ms** |
 | Fast-WAM without video co-training | **No** | None | 93.5% | 83.8% | 190 ms |
-
 
 >**Takeaway:** Predicting the future was valuable as a **training signal that shapes the representation**, not as a picture to plan with. That leads straight to the next question: if what we want is the representation, *do we need to predict pixels at all?*
 
@@ -298,7 +291,6 @@ $$
 
 The pretraining data grows to over **1 million hours of internet video plus 1 million images**, and the encoder to a ViT-g with about 1 billion parameters.
 
-
 **Results.** Deployed zero-shot on Franka arms in two labs it had never seen. Success over 10 trials per task, averaged over the two labs:
 
 | Task | V-JEPA 2-AC | Octo (VLA) | In words |
@@ -308,7 +300,6 @@ The pretraining data grows to over **1 million hours of internet video plus 1 mi
 | Pick-and-place cup / box | 80% / 65% | 15% / 10% | best result, but see the caveat below |
 
 A generative world model (NVIDIA's Cosmos) used with the same planner scored 0% on pick-and-place and took about 4 minutes per action instead of 16 seconds.
-
 
 > **Takeaway.** V-JEPA 2 is the strongest evidence that a JEPA encoder scales like other foundation models: more video, a bigger model and longer training all help, and it leads on motion-heavy video understanding. V-JEPA 2-AC showed that a frozen JEPA encoder plus a small action-conditioned predictor trained on 62 hours of unlabelled robot video can plan real manipulation zero-shot, far cheaper than planning with a generative video model. What it doesn't show is long-horizon planning: the best results need a human to supply intermediate goal images, and 16 seconds per action is slow for a robot.
 
@@ -325,7 +316,6 @@ A generative world model (NVIDIA's Cosmos) used with the same planner scored 0% 
 **Results.**
 
 ![V-JEPA 2.1 vs V-JEPA 2 and the previous best frozen encoder, on dense and global tasks](../assets/diagrams/vjepa21-results.png)
-
 
 > **Takeaway.** V-JEPA 2.1 shows that for control, *where* matters as much as *what*: making every patch feature meaningful improved depth and segmentation dramatically and translated directly into better robot grasping, without hurting recognition. It is a fix to the representation, not to planning, so the long-horizon and sub-goal limits of V-JEPA 2-AC still apply.
 
@@ -346,7 +336,7 @@ where $z_{t+1}$ is the encoder's embedding of the real next frame (gradients flo
 
 Why this prevents collapse: a collapsed encoder puts every embedding at the same point, which is as far from a Gaussian as possible, so SIGReg punishes it. And by the Cramér–Wold theorem, if *every* 1-D projection of a distribution is Gaussian, the whole distribution is, so checking random projections is enough.
 
-more about SIGReg: https://rezabyt.github.io/blogposts/sigreg-tutorial.html
+more about SIGReg: <https://rezabyt.github.io/blogposts/sigreg-tutorial.html>
 
 Results:
 
@@ -411,13 +401,11 @@ Nothing is trained per task: both models learn only to predict the next embeddin
 
 ![HWM against flat planning on three world models, and success against planning time](../assets/diagrams/hwm-results.png)
 
-
 | Method | Pick-and-place cup | Pick-and-place box | Drawer |
 | --- | ---: | ---: | ---: |
 | V-JEPA 2-AC, flat planner | 0% | 0% | 30% |
 | V-JEPA 2-AC + hierarchy (HWM) | **70%** | **60%** | **70%** |
 | Octo (VLA, image goal) | 0% | 0% | 43% |
 | π0.5-DROID (VLA, text goal) | 68% | 36% | — |
-
 
 > **Takeaway.** HWM is the clearest evidence so far that the main obstacle for JEPA world models on robots was the planner, not the representation: the same V-JEPA 2-AC model that scored 0% on pick-and-place from a single goal image reaches 70% once it plans in two levels, and planning gets faster. Every method still gets worse as tasks get longer, the high-level subgoals lose fine detail (most failures are near-misses and depth errors), and the evaluation is small (50 real trials per task). But it moves latent planning past the point where a human had to hand it the sub-goals.
