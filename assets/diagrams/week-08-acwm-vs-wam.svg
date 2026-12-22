@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+  <title id="title">Action-conditioned world model versus world action model</title>
+  <desc id="desc">Left: an action-conditioned world model. An external policy reads the state and picks an action; the world model takes the state and that action and predicts the next state. Right: a world action model. One model takes the state and a text prompt or goal, and outputs both the action and the next state.</desc>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs><marker id="aw" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto"><path d="M0 0 L7 2.5 L0 5 z" fill="#475569"/></marker></defs>
+
+  <g font-family="DM Sans, sans-serif" text-anchor="middle" fill="#475569">
+    <text x="190" y="26" font-size="15" font-weight="600">Action-conditioned world model (AC-WM)</text>
+    <text x="190" y="46" font-size="12" font-style="italic">the action is an input, chosen by someone else</text>
+    <text x="570" y="26" font-size="15" font-weight="600">World action model (WAM)</text>
+    <text x="570" y="46" font-size="12" font-style="italic">the action is an output: the world model is the policy</text>
+  </g>
+  <line x1="380" y1="16" x2="380" y2="314" stroke="#475569" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>
+
+  <!-- AC-WM -->
+  <rect x="40" y="70" width="80" height="36" rx="8" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <rect x="195" y="66" width="140" height="44" rx="10" fill="#6d28d9" fill-opacity="0.12" stroke="#6d28d9" stroke-width="1.5"/>
+  <rect x="50" y="150" width="280" height="50" rx="10" fill="#0f766e" fill-opacity="0.12" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="150" y="240" width="80" height="36" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+
+  <!-- WAM -->
+  <rect x="425" y="70" width="80" height="36" rx="8" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <rect x="580" y="70" width="150" height="36" rx="8" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <rect x="430" y="150" width="290" height="50" rx="10" fill="#0f766e" fill-opacity="0.12" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="475" y="240" width="70" height="36" rx="8" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+  <rect x="605" y="240" width="80" height="36" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+
+  <g fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#aw)">
+    <path d="M120 88 H187"/>
+    <path d="M80 106 V142"/>
+    <path d="M265 110 V142"/>
+    <path d="M190 200 V232"/>
+    <path d="M465 106 V142"/>
+    <path d="M655 106 V142"/>
+    <path d="M510 200 V232"/>
+    <path d="M645 200 V232"/>
+  </g>
+
+  <g font-family="DM Sans, sans-serif" font-size="14" text-anchor="middle" fill="#475569">
+    <text x="80" y="93">state s<tspan font-size="10" dy="3">t</tspan></text>
+    <text x="265" y="86">policy π</text>
+    <text x="265" y="102" font-size="11">(external)</text>
+    <text x="280" y="131" font-size="13">a<tspan font-size="9" dy="3">t</tspan></text>
+    <text x="190" y="180">p(s<tspan font-size="10" dy="3">t+1</tspan><tspan dy="-3" dx="4">| s</tspan><tspan font-size="10" dy="3">t</tspan><tspan dy="-3">, a</tspan><tspan font-size="10" dy="3">t</tspan><tspan dy="-3">)</tspan></text>
+    <text x="190" y="263">s<tspan font-size="10" dy="3">t+1</tspan></text>
+
+    <text x="465" y="93">state s<tspan font-size="10" dy="3">t</tspan></text>
+    <text x="655" y="93">text prompt or goal g</text>
+    <text x="575" y="180">p(a<tspan font-size="10" dy="3">t</tspan><tspan dy="-3">, s</tspan><tspan font-size="10" dy="3">t+1</tspan><tspan dy="-3" dx="4">| s</tspan><tspan font-size="10" dy="3">t</tspan><tspan dy="-3">, g)</tspan></text>
+    <text x="510" y="263">a<tspan font-size="10" dy="3">t</tspan></text>
+    <text x="645" y="263">s<tspan font-size="10" dy="3">t+1</tspan></text>
+  </g>
+
+  <g font-family="DM Sans, sans-serif" font-size="12" text-anchor="middle" fill="#475569">
+    <text x="190" y="306">simulates any action you give it — plan or train RL against it</text>
+    <text x="570" y="306">acts and predicts in one pass — trained on demonstrations</text>
+  </g>
+</svg>

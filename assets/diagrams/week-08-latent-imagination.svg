@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" role="img" aria-labelledby="title desc">
+  <title id="title">Latent imagination</title>
+  <desc id="desc">One real observation is encoded into a latent state. From there the dynamics model and the policy alternate entirely in latent space, producing imagined states and rewards that train the policy, without touching the real environment.</desc>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs><marker id="li" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto"><path d="M0 0 L7 2.5 L0 5 z" fill="#475569"/></marker></defs>
+  <rect x="150" y="30" width="595" height="160" rx="14" fill="#0f766e" fill-opacity="0.06" stroke="#0f766e" stroke-width="1" stroke-dasharray="4 4"/>
+  <g font-family="DM Sans, sans-serif" font-size="12" fill="#0f766e" font-style="italic"><text x="162" y="48">imagination — latent space only, encoder and dynamics frozen</text></g>
+  <g fill="none" stroke="#475569" stroke-width="1.5">
+    <rect x="15" y="84" width="60" height="44" rx="8"/>
+  </g>
+  <rect x="90" y="84" width="46" height="44" rx="8" fill="#475569" fill-opacity="0.10" stroke="#475569" stroke-width="1.5"/>
+  <g fill="#0f766e" fill-opacity="0.16" stroke="#0f766e" stroke-width="1.5">
+    <circle cx="190" cy="106" r="20"/>
+    <circle cx="370" cy="106" r="20"/>
+    <circle cx="550" cy="106" r="20"/>
+    <circle cx="715" cy="106" r="20"/>
+  </g>
+  <g fill="#6d28d9" fill-opacity="0.14" stroke="#6d28d9" stroke-width="1.5">
+    <rect x="252" y="66" width="56" height="28" rx="6"/>
+    <rect x="432" y="66" width="56" height="28" rx="6"/>
+    <rect x="612" y="66" width="56" height="28" rx="6"/>
+  </g>
+  <g fill="#a15c07" fill-opacity="0.14" stroke="#a15c07" stroke-width="1.5">
+    <rect x="345" y="150" width="50" height="26" rx="6"/>
+    <rect x="525" y="150" width="50" height="26" rx="6"/>
+    <rect x="690" y="150" width="50" height="26" rx="6"/>
+  </g>
+  <g fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#li)">
+    <path d="M75 106 H84"/>
+    <path d="M136 106 H162"/>
+    <path d="M210 106 H342"/>
+    <path d="M390 106 H522"/>
+    <path d="M570 106 H687"/>
+    <path d="M200 90 L246 80"/>
+    <path d="M380 90 L426 80"/>
+    <path d="M560 90 L606 80"/>
+    <path d="M280 94 L330 104" stroke-dasharray="3 3"/>
+    <path d="M460 94 L510 104" stroke-dasharray="3 3"/>
+    <path d="M640 94 L690 104" stroke-dasharray="3 3"/>
+    <path d="M370 126 V144"/>
+    <path d="M550 126 V144"/>
+    <path d="M715 126 V144"/>
+  </g>
+  <g font-family="DM Sans, sans-serif" font-size="13" text-anchor="middle" fill="#475569">
+    <text x="45" y="111">o<tspan font-size="10" dy="3">t</tspan></text>
+    <text x="113" y="111" font-size="12">enc</text>
+    <text x="190" y="111">z<tspan font-size="10" dy="3">t</tspan></text>
+    <text x="370" y="111">ẑ<tspan font-size="10" dy="3">t+1</tspan></text>
+    <text x="550" y="111">ẑ<tspan font-size="10" dy="3">t+2</tspan></text>
+    <text x="715" y="111">ẑ<tspan font-size="10" dy="3">t+H</tspan></text>
+    <text x="280" y="85" font-size="12">π → a</text>
+    <text x="460" y="85" font-size="12">π → a</text>
+    <text x="640" y="85" font-size="12">π → a</text>
+    <text x="276" y="128" font-size="11">f(z, a)</text>
+    <text x="456" y="128" font-size="11">f(z, a)</text>
+    <text x="370" y="168" font-size="12">r̂</text>
+    <text x="550" y="168" font-size="12">r̂</text>
+    <text x="715" y="168" font-size="12">r̂</text>
+  </g>
+  <g font-family="DM Sans, sans-serif" font-size="12" text-anchor="middle" fill="#475569" font-style="italic">
+    <text x="380" y="222">thousands of imagined trajectories per real one — optimise π on Σ r̂ (CMA-ES, CEM, or backprop through f)</text>
+  </g>
+</svg>
