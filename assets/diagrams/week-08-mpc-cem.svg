@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-labelledby="title desc">
+  <title id="title">Planning with a world model: CEM-based MPC</title>
+  <desc id="desc">Inner loop in imagination: sample N action sequences, roll each out in the world model, score them against the goal, refit the sampling Gaussian to the top k, repeat. Outer loop in the real world: execute the first action of the best plan, observe, and replan.</desc>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs><marker id="mc" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto"><path d="M0 0 L7 2.5 L0 5 z" fill="#475569"/></marker></defs>
+  <rect x="170" y="20" width="420" height="190" rx="14" fill="#0f766e" fill-opacity="0.06" stroke="#0f766e" stroke-width="1" stroke-dasharray="4 4"/>
+  <g font-family="DM Sans, sans-serif" font-size="12" fill="#0f766e" font-style="italic"><text x="182" y="38">in imagination — no robot moves</text></g>
+  <g fill="none" stroke="#475569" stroke-width="1.5">
+    <rect x="20" y="78" width="120" height="56" rx="10"/>
+    <rect x="200" y="54" width="160" height="56" rx="10"/>
+    <rect x="400" y="54" width="160" height="56" rx="10"/>
+    <rect x="400" y="140" width="160" height="56" rx="10"/>
+    <rect x="200" y="140" width="160" height="56" rx="10"/>
+    <rect x="620" y="140" width="120" height="56" rx="10"/>
+  </g>
+  <!-- fan of sampled rollouts -->
+  <g fill="none" stroke="#0f766e" stroke-width="1" opacity="0.7">
+    <path d="M410 98 C440 92 470 74 548 66"/>
+    <path d="M410 98 C440 96 480 88 548 82"/>
+    <path d="M410 98 C450 100 490 102 548 98"/>
+  </g>
+  <g fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#mc)">
+    <path d="M140 100 H192" />
+    <path d="M360 82 H392"/>
+    <path d="M480 110 V132"/>
+    <path d="M400 168 H368"/>
+    <path d="M280 140 V118"/>
+    <path d="M560 168 H612"/>
+    <path d="M680 196 V250 H80 V142"/>
+  </g>
+  <g font-family="DM Sans, sans-serif" font-size="14" text-anchor="middle" fill="#475569">
+    <text x="80" y="102">observe o<tspan font-size="10" dy="3">t</tspan></text>
+    <text x="280" y="78">1 · sample N plans</text>
+    <text x="280" y="98" font-size="12">a<tspan font-size="9" dy="2">t:t+H</tspan><tspan dy="-2"> ~ N(μ, Σ)</tspan></text>
+    <text x="480" y="48" font-size="12">2 · roll out in the model</text>
+    <text x="480" y="164">3 · score each future</text>
+    <text x="480" y="184" font-size="12">goal distance / reward</text>
+    <text x="280" y="164">4 · refit μ, Σ to top-k</text>
+    <text x="280" y="184" font-size="12">repeat a few iterations</text>
+    <text x="680" y="164">5 · execute</text>
+    <text x="680" y="184" font-size="12">first action(s)</text>
+    <text x="380" y="272" font-size="12" font-style="italic">replan from the next real observation — model error can only accumulate over one short window</text>
+  </g>
+</svg>

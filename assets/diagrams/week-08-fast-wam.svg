@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-labelledby="title desc">
+  <title id="title">Fast-WAM: video co-training at train time, no imagination at test time</title>
+  <desc id="desc">Training: clean first-frame latents and noisy future-video latents go into a video DiT, and a noisy action chunk goes into an action-expert DiT. The two branches share attention, but action tokens cannot attend to future video tokens. Each branch has a flow-matching loss. Inference: only the first frame goes through the video DiT in one forward pass; its features condition the action expert, which denoises an action chunk in 10 steps. No future video is generated.</desc>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs><marker id="fw" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto"><path d="M0 0 L7 2.5 L0 5 z" fill="#475569"/></marker>
+  <marker id="fw2" markerWidth="8" markerHeight="8" refX="1" refY="2.5" orient="auto"><path d="M7 0 L0 2.5 L7 5 z" fill="#475569"/></marker></defs>
+  <line x1="432" y1="14" x2="432" y2="286" stroke="#475569" stroke-width="1" opacity="0.4" stroke-dasharray="3 4"/>
+  <g font-family="DM Sans, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#475569">
+    <text x="220" y="26">Training</text><text x="597" y="26">Inference</text>
+  </g>
+  <!-- training tokens -->
+  <rect x="30" y="44" width="110" height="38" rx="7" fill="#475569" fill-opacity="0.10" stroke="#475569" stroke-width="1.5"/>
+  <rect x="150" y="44" width="120" height="38" rx="7" fill="#b3261e" fill-opacity="0.10" stroke="#b3261e" stroke-width="1.5"/>
+  <rect x="280" y="44" width="130" height="38" rx="7" fill="#6d28d9" fill-opacity="0.10" stroke="#6d28d9" stroke-width="1.5"/>
+  <!-- training branches -->
+  <rect x="40" y="128" width="160" height="50" rx="10" fill="#b3261e" fill-opacity="0.14" stroke="#b3261e" stroke-width="1.5"/>
+  <rect x="260" y="128" width="150" height="50" rx="10" fill="#6d28d9" fill-opacity="0.14" stroke="#6d28d9" stroke-width="1.5"/>
+  <!-- losses -->
+  <rect x="70" y="208" width="100" height="30" rx="7" fill="#a15c07" fill-opacity="0.14" stroke="#a15c07" stroke-width="1.5"/>
+  <rect x="285" y="208" width="100" height="30" rx="7" fill="#a15c07" fill-opacity="0.14" stroke="#a15c07" stroke-width="1.5"/>
+  <g fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#fw)">
+    <path d="M85 82 V120"/><path d="M210 82 L178 120"/><path d="M345 82 V120"/>
+    <path d="M120 178 V200"/><path d="M335 178 V200"/>
+  </g>
+  <path d="M206 168 H254" fill="none" stroke="#475569" stroke-width="1.5" marker-start="url(#fw2)" marker-end="url(#fw)"/>
+  <g font-family="DM Sans, sans-serif" text-anchor="middle" fill="#475569">
+    <text x="85" y="60" font-size="12">first frame</text><text x="85" y="74" font-size="10">clean latents</text>
+    <text x="210" y="60" font-size="12">future video</text><text x="210" y="74" font-size="10">noisy latents</text>
+    <text x="345" y="60" font-size="12">action chunk</text><text x="345" y="74" font-size="10">noisy · 32 steps</text>
+    <text x="120" y="150" font-size="12">video DiT</text><text x="120" y="166" font-size="10">Wan2.2-5B</text>
+    <text x="335" y="150" font-size="12">action expert DiT</text><text x="335" y="166" font-size="10">~1B</text>
+    <text x="230" y="146" font-size="10">shared</text><text x="230" y="158" font-size="10">attention</text>
+    <text x="120" y="227" font-size="11">L<tspan font-size="8" dy="2">vid</tspan><tspan dy="-2"> · flow matching</tspan></text>
+    <text x="335" y="227" font-size="11">L<tspan font-size="8" dy="2">act</tspan><tspan dy="-2"> · flow matching</tspan></text>
+    <text x="220" y="264" font-size="11">L = L<tspan font-size="8" dy="2">act</tspan><tspan dy="-2"> + λ L</tspan><tspan font-size="8" dy="2">vid</tspan></text>
+    <text x="220" y="282" font-size="10" font-style="italic">action tokens see the first frame, never the future video</text>
+  </g>
+  <!-- inference -->
+  <rect x="455" y="44" width="110" height="38" rx="7" fill="#475569" fill-opacity="0.10" stroke="#475569" stroke-width="1.5"/>
+  <rect x="600" y="44" width="135" height="38" rx="7" fill="none" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"/>
+  <rect x="455" y="128" width="110" height="50" rx="10" fill="#b3261e" fill-opacity="0.14" stroke="#b3261e" stroke-width="1.5"/>
+  <rect x="600" y="128" width="135" height="50" rx="10" fill="#6d28d9" fill-opacity="0.14" stroke="#6d28d9" stroke-width="1.5"/>
+  <rect x="600" y="208" width="135" height="30" rx="7" fill="#6d28d9" fill-opacity="0.08" stroke="#6d28d9" stroke-width="1.5"/>
+  <g fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#fw)">
+    <path d="M510 82 V120"/><path d="M565 153 H592"/><path d="M667 178 V200"/>
+  </g>
+  <g font-family="DM Sans, sans-serif" text-anchor="middle" fill="#475569">
+    <text x="510" y="60" font-size="12">first frame</text><text x="510" y="74" font-size="10">clean latents</text>
+    <text x="667" y="60" font-size="12">future video</text><text x="667" y="74" font-size="10">not generated</text>
+    <text x="510" y="150" font-size="12">video DiT</text><text x="510" y="166" font-size="10">1 forward pass</text>
+    <text x="667" y="150" font-size="12">action expert</text><text x="667" y="166" font-size="10">10 denoising steps</text>
+    <text x="667" y="227" font-size="11">action chunk</text>
+    <text x="597" y="264" font-size="11" font-weight="600">190 ms per chunk</text>
+    <text x="597" y="282" font-size="10" font-style="italic">imagine-then-act variant: 810 ms</text>
+  </g>
+</svg>
